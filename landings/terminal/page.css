@@ -1,0 +1,212 @@
+/* Terminal landing — hero из одного блока терминала */
+
+.term-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.term-main {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(2.5rem, 8vh, 5rem) clamp(1rem, 4vw, 2rem) clamp(2rem, 5vh, 3.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  box-sizing: border-box;
+}
+
+.term-full.terminal {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  opacity: 1;
+  transform: none;
+  animation: rise 0.9s var(--ease) 0.1s both;
+}
+
+.term-full .terminal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  min-height: min(420px, 52vh);
+  max-height: min(680px, 66vh);
+  overflow-y: auto;
+}
+
+.term-full .msg,
+.term-full .terminal-line,
+.term-full .terminal-options,
+.term-full .msg-out,
+.term-full .msg-in,
+.term-full .msg-system,
+.term-full .msg-error {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+  align-self: stretch;
+  box-sizing: border-box;
+}
+
+.term-full .msg-out {
+  justify-self: stretch;
+}
+
+.term-full .msg-system {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.term-full .msg:not(.msg-system) {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.term-full .terminal-line {
+  width: 100%;
+}
+
+.term-full .terminal-options {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 900px) {
+  .term-page .nav-desktop,
+  .term-page .header-cta {
+    display: inline-flex;
+  }
+
+  .term-page .nav-toggle,
+  .term-page .mobile-nav {
+    display: none !important;
+  }
+}
+
+@media (max-width: 899px) {
+  .term-full .msg,
+  .term-full .msg-system,
+  .term-full .terminal-line {
+    font-size: 1rem;
+  }
+
+  .term-full .terminal-option {
+    font-size: 0.9rem;
+    height: 38px;
+    max-height: 38px;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Terminal boot preloader */
+.term-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: #070707;
+  padding: 1.5rem;
+  opacity: 1;
+  transition: opacity 0.42s ease, visibility 0.42s ease;
+}
+
+.term-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.term-loader__box {
+  width: min(460px, 100%);
+  border: 1px solid var(--border-strong, #333);
+  background: #0d0d0d;
+  padding: 1.25rem 1.35rem 1.35rem;
+  font-family: var(--mono, monospace);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72);
+}
+
+.term-loader__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.75rem;
+  color: var(--text-dim, #737373);
+}
+
+.term-loader__cmd {
+  color: var(--text, #f5f5f5);
+  font-size: 0.86rem;
+  margin-bottom: 0.7rem;
+}
+
+.term-loader__cmd .prompt {
+  color: var(--accent, #f0e14a);
+  margin-right: 0.4rem;
+}
+
+.term-loader__bar {
+  position: relative;
+  height: 4px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 0.65rem;
+}
+
+.term-loader__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent, #f0e14a);
+  box-shadow: 0 0 14px rgba(240, 225, 74, 0.55);
+  transition: width 0.08s linear;
+}
+
+.term-loader__ascii {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  color: var(--text-muted, #a3a3a3);
+}
+
+.term-loader__pct {
+  color: var(--accent, #f0e14a);
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-term-booting main {
+  opacity: 0;
+  transform: translateY(10px) scale(0.99);
+}
+
+body main {
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .term-loader {
+    display: none;
+  }
+  body.is-term-booting main {
+    opacity: 1;
+    transform: none;
+  }
+}

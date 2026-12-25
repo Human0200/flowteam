@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Автоматизация бизнеса на n8n и Salebot | FlowTeam</title>
+    <meta name="description" content="Автоматизации на n8n и Salebot: заявки с сайта в CRM, вебхуки, напоминания, синхронизации и отчёты без ручной работы. Настройка сценариев и мониторинг 24/7 от FlowTeam." />
+    <link rel="canonical" href="https://auto.flowteam24.ru/" />
+    <meta name="keywords" content="автоматизация n8n, salebot сценарии, автоматизация crm, вебхуки, интеграция сайта с crm, автоматизация бизнеса" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="FlowTeam" />
+    <meta property="og:url" content="https://auto.flowteam24.ru/" />
+    <meta property="og:title" content="Автоматизации n8n и Salebot | FlowTeam" />
+    <meta property="og:description" content="Автоматизации на n8n и Salebot: заявки с сайта в CRM, вебхуки, напоминания, синхронизации и отчёты без ручной работы. Настройка сценариев и мониторинг 24/7 от FlowTeam." />
+    <meta property="og:image" content="https://flowteam24.ru/assets/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Автоматизация бизнес-процессов",
+        "provider": {
+          "@type": "Organization",
+          "name": "FlowTeam",
+          "url": "https://flowteam24.ru/"
+        },
+        "description": "Автоматизации на n8n и Salebot: заявки с сайта в CRM, вебхуки, напоминания, синхронизации и отчёты без ручной работы. Настройка сценариев и мониторинг 24/7 от FlowTeam.",
+        "areaServed": "RU",
+        "url": "https://auto.flowteam24.ru/"
+      }
+    </script>
+    <link rel="icon" href="https://flowteam24.ru/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/theme.css?v=11" />
+    <link rel="stylesheet" href="/page.css" />
+  
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Автоматизация бизнеса на n8n и Salebot | FlowTeam" />
+    <meta name="twitter:description" content="Автоматизации на n8n и Salebot: заявки с сайта в CRM, вебхуки, напоминания, синхронизации и отчёты без ручной работы. Настройка сценариев и мониторинг 24/7 от FlowTeam." />
+    <meta name="twitter:image" content="https://flowteam24.ru/assets/og-image.png" />
+  
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Какие задачи чаще всего автоматизируют на n8n?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Передачу заявок с сайта в CRM, уведомления в Telegram/MAX, синхронизацию таблиц и баз, генерацию отчётов, напоминания менеджерам и связку сервисов по API и вебхукам."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Где работает n8n — на нашем сервере или в облаке?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Разворачиваем self-hosted n8n на вашем VPS под вашим контролем данных или настраиваем в существующем облаке. Помогаем с бэкапами и мониторингом."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Чем n8n отличается от Salebot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Salebot удобен для чат-воронок и прогрева в мессенджерах, а n8n — универсальный оркестратор для API, CRM, почты, таблиц и серверных сценариев. Часто мы связываем их вместе."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Что если сценарий упадёт или изменится API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Настраиваем алерты об ошибках и повторы запросов. При необходимости берём автоматизации на круглосуточное сопровождение 24/7."
+      }
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="logo" href="https://flowteam24.ru/" aria-label="FlowTeam">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none"><rect width="28" height="28" fill="#fff"/><path fill="#0a0a0a" d="M7 6.5h14v3H10.5v3H19v3h-8.5v6H7v-15z"/></svg>
+        </span>
+        <span class="logo-text">FlowTeam</span>
+      </a>
+      <nav class="nav-desktop">
+        <a href="#pipeline">Пайплайн</a>
+        <a href="#before-after">Эффект</a>
+        <a href="#contact">Контакт</a>
+      </nav>
+      <a class="header-cta" href="#contact">Заказать сценарий</a>
+      <button class="nav-toggle" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </header>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#pipeline">Пайплайн</a>
+      <a href="#before-after">Эффект</a>
+      <a href="#contact">Контакт</a>
+      <a class="mobile-nav-cta" href="#contact">Заказать сценарий</a>
+    </div>
+
+    <main id="top">
+      <section class="hero-auto wrap">
+        <p class="eyebrow">n8n · salebot · интеграции</p>
+        <h1>Автоматизации вместо рутины</h1>
+        <p class="lead">
+          Заявки, статусы, напоминания и отчёты ходят сами: связываем сайт, CRM,
+          мессенджеры и таблицы в устойчивые сценарии.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Описать процесс</a>
+          <a class="btn btn-ghost" href="#pipeline">Как это выглядит</a>
+        </div>
+        <div class="stack-pills" aria-label="Стек">
+          <span>n8n</span><span>Salebot</span><span>webhooks</span><span>CRM API</span><span>Google Sheets</span>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-label="О услуге">
+        <div class="wrap about-split">
+          <header class="about-split__head">
+            <p class="eyebrow">Об услуге</p>
+            <h2 class="section-title">Автоматизация рутины: n8n, Salebot и связки с CRM</h2>
+          </header>
+          <div class="about-split__body">
+            <p>Собираем сценарии автоматизации, которые убирают копипаст между сайтом, CRM, мессенджерами и таблицами. Типовой поток: триггер → обработка → карточка в CRM → уведомление менеджеру или ответ боту.</p>
+            <p>Работаем с n8n, Salebot, API и вебхуками. После запуска следим за сбоями: автоматизации должны работать стабильно, а не «пока никто не нажал не туда».</p>
+            <ul class="seo-list">
+              <li>Заявки с сайта и рекламы сразу в Bitrix24 / AmoCRM</li>
+              <li>Напоминания, follow-up и задачи без ручного контроля</li>
+              <li>Синхронизации статусов, оплат и отчётов</li>
+              <li>Мониторинг ошибок и доработки сценариев 24/7</li>
+          </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section" id="pipeline">
+        <div class="wrap">
+          <p class="eyebrow">Пайплайн</p>
+          <h2 class="section-title">Типовой поток</h2>
+          <p class="section-desc" style="margin-bottom:2rem">От клика на сайте до задачи менеджеру — без копипаста.</p>
+          <div class="pipeline">
+            <div class="pipe-step"><span class="n">01</span><h3>Триггер</h3><p>Форма, бот, оплата или входящий webhook.</p></div>
+            <div class="pipe-step"><span class="n">02</span><h3>Обработка</h3><p>Валидация, обогащение, антидубли.</p></div>
+            <div class="pipe-step"><span class="n">03</span><h3>CRM</h3><p>Сделка, контакт, нужные поля и этап воронки.</p></div>
+            <div class="pipe-step"><span class="n">04</span><h3>Реакция</h3><p>Уведомление, задача, письмо или ответ боту.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="before-after">
+        <div class="wrap">
+          <p class="eyebrow">Эффект</p>
+          <h2 class="section-title">До и после</h2>
+          <p class="section-desc" style="margin-bottom:2rem">Не «ещё один сервис» — меньше ручных часов.</p>
+          <div class="ba-grid">
+            <div class="ba-card before">
+              <h3>До</h3>
+              <ul>
+                <li>Менеджер переносит заявки из почты в CRM</li>
+                <li>Напоминания забываются</li>
+                <li>Отчёт собирается в пятницу вручную</li>
+                <li>Сбои замечают клиенты раньше вас</li>
+              </ul>
+            </div>
+            <div class="ba-card after">
+              <h3>После</h3>
+              <ul>
+                <li>Лид появляется в CRM за секунды</li>
+                <li>Сценарии пушат follow-up сами</li>
+                <li>Сводка утром в чат или таблицу</li>
+                <li>Алерты на ошибки 24/7</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section class="section wrap faq-section" id="faq">
+        <p class="eyebrow">faq</p>
+        <h2>Частые вопросы об автоматизации на n8n и Salebot</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Какие задачи чаще всего автоматизируют на n8n?</summary>
+            <p>Передачу заявок с сайта в CRM, уведомления в Telegram/MAX, синхронизацию таблиц и баз, генерацию отчётов, напоминания менеджерам и связку сервисов по API и вебхукам.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Где работает n8n — на нашем сервере или в облаке?</summary>
+            <p>Разворачиваем self-hosted n8n на вашем VPS под вашим контролем данных или настраиваем в существующем облаке. Помогаем с бэкапами и мониторингом.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Чем n8n отличается от Salebot?</summary>
+            <p>Salebot удобен для чат-воронок и прогрева в мессенджерах, а n8n — универсальный оркестратор для API, CRM, почты, таблиц и серверных сценариев. Часто мы связываем их вместе.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что если сценарий упадёт или изменится API?</summary>
+            <p>Настраиваем алерты об ошибках и повторы запросов. При необходимости берём автоматизации на круглосуточное сопровождение 24/7.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap">
+          <div class="panel contact-grid">
+            <div>
+              <p class="eyebrow">Контакт</p>
+              <h2 class="section-title">Какую рутину убрать?</h2>
+              <p class="section-desc">Коротко опишите шаги руками — предложим схему автоматизации.</p>
+            </div>
+            <form class="contact-form" id="contact-form" data-source="lp-automations">
+              <label><span>Имя</span><input name="name" required placeholder="Как к вам обращаться" /></label>
+              <label><span>Контакт</span><input name="contact" required placeholder="Telegram / телефон / email" /></label>
+              <label><span>Задача</span><textarea name="message" rows="4" required placeholder="Заявки с сайта → AmoCRM → Telegram…"></textarea></label>
+              <label>
+                <span>Проверка: <em class="captcha-q" id="captcha-q">…</em></span>
+                <input name="captcha" type="number" min="0" required placeholder="ответ" autocomplete="off" />
+              </label>
+              <button class="btn btn-primary" type="submit">Отправить</button>
+              <p class="form-note" id="form-note" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="footer-logo">FlowTeam</span>
+          <p class="footer-desc">
+            Студия цифровых продуктов: сайты, CRM, боты и автоматизации. Собираем процессы, которые продают и работают 24/7.
+          </p>
+          <span class="footer-pill">online · 24/7</span>
+        </div>
+
+        <nav class="footer-col" aria-label="Навигация">
+          <span class="footer-title">Навигация</span>
+          <a href="#pipeline">Пайплайн</a>
+          <a href="#before-after">Эффект</a>
+          <a href="#contact">Контакт</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Услуги">
+          <span class="footer-title">Услуги</span>
+          <a href="https://flowteam24.ru/#stack">Разработка CRM</a>
+          <a href="https://flowteam24.ru/#stack">Bitrix24 и AmoCRM</a>
+          <a href="https://flowteam24.ru/#stack">Боты: Telegram, WhatsApp, MAX</a>
+          <a href="https://flowteam24.ru/#stack">Разработка сайтов</a>
+          <a href="https://flowteam24.ru/#stack">Автоматизации n8n / Salebot</a>
+        </nav>
+
+        <div class="footer-col">
+          <span class="footer-title">Контакты</span>
+          <a href="#contact">Оставить заявку</a>
+          <a href="mailto:flowteam24@mail.ru">flowteam24@mail.ru</a>
+          <span class="footer-static">auto.flowteam24.ru</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span id="year"></span> FlowTeam</p>
+        <p class="footer-copy">сайты · crm · боты · автоматизации · 24/7</p>
+      </div>
+    </footer>
+    <script src="/lp.js?v=11"></script>
+  </body>
+</html>

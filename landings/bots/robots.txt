@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bots.flowteam24.ru/sitemap.xml

@@ -82,13 +82,13 @@ const TERM_CHANNELS = [
     placeholder: "+7…",
   },
   {
-    label: "Email",
+    label: "Почта",
     channel: "email",
-    ask: "Напишите email.",
-    placeholder: "name@email.com",
+    ask: "Напишите адрес почты.",
+    placeholder: "имя@почта.ru",
   },
   {
-    label: "Other",
+    label: "Другое",
     channel: "other",
     ask: "Напишите удобный способ связи.",
     placeholder: "телефон / ссылка / мессенджер",
@@ -214,8 +214,8 @@ function termShowChannelOptions() {
       wrap.remove();
       termChannel = ch.channel;
       termChannelLabel = ch.label;
-      termMsg("msg-in", "client · вы", ch.label);
-      termTypeMsg("msg-out", "flowteam · agent", ch.ask, () =>
+      termMsg("msg-in", "вы", ch.label);
+      termTypeMsg("msg-out", "flowteam", ch.ask, () =>
         termPrompt(
           `<span class="prompt">$</span> <input class="terminal-input" type="text" placeholder="${ch.placeholder}" autocomplete="off" />`
         )
@@ -264,12 +264,29 @@ function buildTermContactFields() {
   return c;
 }
 
+async function attachTaskComment(leadId, text) {
+  if (!leadId || !text) return;
+  const leadRes = await fetch(`${CRM_API}/${leadId}`, {
+    headers: { Accept: "application/json" },
+  });
+  if (!leadRes.ok) return;
+  const lead = await leadRes.json();
+  const taskId = lead?.tasks?.[0]?.id;
+  if (!taskId) return;
+  await fetch(`/api/tasks/${taskId}/comments`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ text }),
+  });
+}
+
 async function submitTermLead() {
   const contact = buildTermContactFields();
   const channelNote = termChannelLabel || termChannel || "не указан";
+  const description = `Источник: терминал\nИмя: ${termName}\nКанал: ${channelNote}\nКонтакт: ${termContact}\n\n${termTask}`;
   const payload = {
     title: `Терминал: ${termName} — ${termTask.slice(0, 80)}`,
-    description: `Источник: терминал\nИмя: ${termName}\nКанал: ${channelNote}\nКонтакт: ${termContact}\n\n${termTask}`,
+    description,
     contact,
   };
   const r = await fetch(CRM_API, {
@@ -281,6 +298,8 @@ async function submitTermLead() {
     body: JSON.stringify(payload),
   });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const created = await r.json();
+  await attachTaskComment(created?.lead?.id, description);
 }
 
 if (termBody && termOptions) {
@@ -288,10 +307,10 @@ if (termBody && termOptions) {
     btn.addEventListener("click", () => {
       const choice = btn.dataset.choice;
       termOptions.remove();
-      termMsg("msg-in", "client · вы", choice);
+      termMsg("msg-in", "вы", choice);
       termTypeMsg(
         "msg-out",
-        "flowteam · agent",
+        "flowteam",
         choice === "Другое"
           ? "Без проблем — разберёмся вместе. Как вас зовут?"
           : `Отличный выбор — ${choice}. Как вас зовут?`,
@@ -311,10 +330,10 @@ if (termBody && termOptions) {
 
     if (!termName) {
       termName = value;
-      termMsg("msg-in", "client · вы", value);
+      termMsg("msg-in", "вы", value);
       termTypeMsg(
         "msg-out",
-        "flowteam · agent",
+        "flowteam",
         `Приятно познакомиться, ${termName}. Куда ответить? Выберите канал ниже — затем напишите контакт в терминал.`,
         () => termShowChannelOptions()
       );
@@ -322,10 +341,10 @@ if (termBody && termOptions) {
       return;
     } else if (!termContact) {
       termContact = value;
-      termMsg("msg-in", "client · вы", value);
+      termMsg("msg-in", "вы", value);
       termTypeMsg(
         "msg-out",
-        "flowteam · agent",
+        "flowteam",
         "Опишите кратко задачу — что нужно собрать или автоматизировать.",
         () =>
           termPrompt(
@@ -334,10 +353,10 @@ if (termBody && termOptions) {
       );
     } else if (!termTask) {
       termTask = value;
-      termMsg("msg-in", "client · вы", value);
+      termMsg("msg-in", "вы", value);
       termTypeMsg(
         "msg-out",
-        "flowteam · agent",
+        "flowteam",
         "Мне нужно удостовериться, что вы не бот. Решите простой пример:",
         () => {
           termNewCaptcha();
@@ -347,15 +366,15 @@ if (termBody && termOptions) {
     } else {
       const answer = Number.parseInt(value, 10);
       if (!Number.isNaN(answer) && termCaptcha && answer === termCaptcha.answer) {
-        termMsg("msg-in", "client · вы", value);
+        termMsg("msg-in", "вы", value);
         termSubmitting = true;
         termClearLine();
-        termTypeMsg("msg-out", "flowteam · agent", "Отправляем заявку…", async () => {
+        termTypeMsg("msg-out", "flowteam", "Отправляем заявку…", async () => {
           try {
             await submitTermLead();
             termTypeMsg(
               "msg-out",
-              "flowteam · agent",
+              "flowteam",
               `Готово, ${termName}! Ответим в ${termChannelLabel || "указанный канал"} (${termContact}) в течение дня.`,
               () =>
                 termPrompt(
@@ -581,7 +600,7 @@ const note = document.getElementById("form-note");
 const CRM_API = "/api/leads";
 
 function parseContact(raw) {
-  const c = { name: "", email: "", phone: "", telegram: "", max_id: "", whatsapp: "" };
+  const c = { email: "", phone: "", telegram: "", max_id: "", whatsapp: "" };
   const s = raw.trim();
   const email = s.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
   if (email) c.email = email[0];
@@ -605,7 +624,7 @@ if (form && note) {
     const payload = {
       title: `Сайт: ${name} — ${message.slice(0, 80)}`,
       description: `Имя: ${name}\nКонтакт: ${contactRaw}\n\n${message}`,
-      contact: { name, ...parseContact(contactRaw) },
+      contact: { ...parseContact(contactRaw), name },
     };
 
     note.classList.remove("error");
@@ -621,6 +640,8 @@ if (form && note) {
         body: JSON.stringify(payload),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const created = await r.json();
+      await attachTaskComment(created?.lead?.id, payload.description);
       note.textContent = "Спасибо — заявка отправлена. Ответим в ближайшее время.";
       form.reset();
     } catch (err) {
@@ -630,3 +651,140 @@ if (form && note) {
     }
   });
 }
+
+(() => {
+  const sections = [...document.querySelectorAll("main > section.hero")];
+  if (!sections.length) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const STEP = 24;
+  const BASE_R = 1;
+  const MAX_R = 2.6;
+  const INFLUENCE = 160;
+  const SMOOTH = 0.14;
+
+  sections.forEach((section) => {
+    section.classList.add("dot-section");
+    const canvas = document.createElement("canvas");
+    canvas.className = "dot-section__canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    section.insertBefore(canvas, section.firstChild);
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let targetX = -9999;
+    let targetY = -9999;
+    let curX = -9999;
+    let curY = -9999;
+    let targetStrength = 0;
+    let strength = 0;
+    let rafId = 0;
+
+    function resize() {
+      const rect = section.getBoundingClientRect();
+      width = document.documentElement.clientWidth || window.innerWidth;
+      height = rect.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.style.width = `${width}px`;
+      canvas.width = Math.max(1, Math.round(width * dpr));
+      canvas.height = Math.max(1, Math.round(height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      const offset = STEP / 2;
+      const infSq = INFLUENCE * INFLUENCE;
+
+      for (let y = offset; y < height; y += STEP) {
+        for (let x = offset; x < width; x += STEP) {
+          let r = BASE_R;
+          let red = 255;
+          let green = 255;
+          let blue = 255;
+          let alpha = 0.085;
+
+          if (!reduceMotion && strength > 0.005) {
+            const dx = x - curX;
+            const dy = y - curY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < infSq) {
+              const t = 1 - Math.sqrt(distSq) / INFLUENCE;
+              const wave = t * t * (3 - 2 * t) * strength;
+              r = BASE_R + (MAX_R - BASE_R) * wave;
+              red = Math.round(255 + (240 - 255) * wave);
+              green = Math.round(255 + (225 - 255) * wave);
+              blue = Math.round(255 + (74 - 255) * wave);
+              alpha = 0.085 + 0.38 * wave;
+            }
+          }
+
+          ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    function tick() {
+      rafId = 0;
+      if (curX < -9000 && targetX > -9000) {
+        curX = targetX;
+        curY = targetY;
+      } else {
+        curX += (targetX - curX) * SMOOTH;
+        curY += (targetY - curY) * SMOOTH;
+      }
+      strength += (targetStrength - strength) * SMOOTH;
+      if (Math.abs(targetStrength - strength) < 0.003) strength = targetStrength;
+      draw();
+
+      const moving =
+        strength > 0.005 &&
+        (Math.abs(targetX - curX) > 0.3 || Math.abs(targetY - curY) > 0.3);
+      const fading = Math.abs(targetStrength - strength) > 0.003;
+      if (moving || fading) rafId = requestAnimationFrame(tick);
+    }
+
+    function wake() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    if (!reduceMotion) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (e.pointerType === "touch") return;
+          const rect = canvas.getBoundingClientRect();
+          if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+            targetX = e.clientX - rect.left;
+            targetY = e.clientY - rect.top;
+            targetStrength = 1;
+          } else {
+            targetStrength = 0;
+          }
+          wake();
+        },
+        { passive: true }
+      );
+      document.addEventListener("pointerleave", () => {
+        targetStrength = 0;
+        wake();
+      });
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    if (window.ResizeObserver) {
+      new ResizeObserver(resize).observe(section);
+    }
+    resize();
+  });
+})();
+
+

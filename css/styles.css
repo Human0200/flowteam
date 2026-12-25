@@ -152,11 +152,63 @@ img {
   z-index: -1;
   pointer-events: none;
   background-color: var(--bg);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240, 225, 74, 0.07), transparent 55%),
-    radial-gradient(circle, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-  background-size: auto, 24px 24px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 70%, transparent 100%);
+  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240, 225, 74, 0.07), transparent 55%);
+}
+
+.dot-section {
+  position: relative;
+  overflow: visible;
+}
+
+.dot-section > *:not(.dot-section__canvas) {
+  position: relative;
+  z-index: 1;
+}
+
+.dot-section__canvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  transform: translateX(-50%);
+  display: block;
+  pointer-events: none;
+  z-index: 0;
+}
+
+main > section:not(.hero) {
+  position: relative;
+}
+
+main > section:not(.hero):nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.022) 0%, rgba(255, 255, 255, 0.008) 50%, rgba(255, 255, 255, 0.022) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.045);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+  z-index: -1;
+}
+
+main > section:not(.hero):nth-of-type(odd)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(240, 225, 74, 0.045), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .site-header {
@@ -1218,6 +1270,7 @@ main {
     grid-template-columns: 0.85fr 1.15fr;
     padding-top: clamp(3rem, 10vh, 6rem);
   }
+}
 
 .portfolio-grid {
   display: grid;
@@ -1464,14 +1517,13 @@ main {
   }
 }
 
-.contact-panel {
+@media (min-width: 1024px) {
+  .contact-panel {
     grid-template-columns: 1fr 1.05fr;
     align-items: start;
     gap: 3rem;
   }
-}
 
-@media (min-width: 1024px) {
   .service-grid {
     grid-template-columns: repeat(5, 1fr);
   }
@@ -1522,5 +1574,35 @@ main {
     animation: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Smooth hero entrance on main site (no blocking preloader) */
+@keyframes ft-hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-copy > * {
+  animation: ft-hero-rise 0.62s var(--ease) both;
+}
+.hero-copy > *:nth-child(2) { animation-delay: 0.06s; }
+.hero-copy > *:nth-child(3) { animation-delay: 0.12s; }
+.hero-copy > *:nth-child(4) { animation-delay: 0.18s; }
+
+.hero-visual {
+  animation: ft-hero-rise 0.7s var(--ease) 0.14s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *,
+  .hero-visual {
+    animation: none;
   }
 }
