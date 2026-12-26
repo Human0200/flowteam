@@ -27,14 +27,29 @@ def safe_slug(raw: str) -> str:
     return slug or "article"
 
 
+def trim_meta(text: str, max_len: int = 158) -> str:
+    clean = re.sub(r"\s+", " ", text or "").strip()
+    if len(clean) <= max_len:
+        return clean
+    cut = clean[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,.;:–—")
+    return cut + "…"
+
+
 def render_article(item: dict, others: list) -> str:
     slug = safe_slug(item["id"])
     url = f"{BASE_URL}/{slug}/"
-    title = html.escape(item.get("title", "Новость IT — FlowTeam"))
-    summary = html.escape(item.get("summary", ""))
-    tag = html.escape(item.get("tag", "новости it"))
+    raw_title = item.get("title", "Новость IT")
+    title = html.escape(raw_title)
+    page_title = html.escape(f"{raw_title} | FlowTeam")
+    raw_summary = item.get("summary", "")
+    summary = html.escape(raw_summary)
+    meta_desc = html.escape(trim_meta(raw_summary, 158))
+    tag_raw = item.get("tag", "новости it")
+    tag = html.escape(tag_raw)
     date_iso = html.escape(item.get("date", ""))
     date_ru = html.escape(format_date_ru(item.get("date", "")))
+    iso_dt = f"{item.get('date', '')}T12:00:00+03:00" if item.get("date") else ""
+    keywords = html.escape(", ".join([t.strip() for t in re.split(r"[·,]+", tag_raw) if t.strip()] + ["новости it", "flowteam"]))
     image_rel = item.get("image", "").lstrip("/")
     image_abs = f"{BASE_URL}/{image_rel}" if image_rel and not image_rel.startswith("http") else image_rel
     image_page = f"/{image_rel}" if image_rel and not image_rel.startswith("http") else image_rel
@@ -85,14 +100,30 @@ def render_article(item: dict, others: list) -> str:
     ld_article = {
         "@context": "https://schema.org",
         "@type": "NewsArticle",
-        "headline": item.get("title", ""),
-        "description": item.get("summary", ""),
+        "headline": raw_title,
+        "description": trim_meta(raw_summary, 158),
+        "inLanguage": "ru",
+        "articleSection": tag_raw,
         "image": [image_abs] if image_abs else [],
-        "datePublished": f"{item.get('date', '')}T12:00:00+03:00" if item.get("date") else "",
-        "dateModified": f"{item.get('date', '')}T12:00:00+03:00" if item.get("date") else "",
-        "mainEntityOfPage": url,
+        "datePublished": iso_dt,
+        "dateModified": iso_dt,
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "author": {"@type": "Organization", "name": "FlowTeam", "url": "https://flowteam24.ru/"},
-        "publisher": {"@type": "Organization", "name": "FlowTeam", "url": "https://flowteam24.ru/"},
+        "publisher": {
+            "@type": "Organization",
+            "name": "FlowTeam",
+            "url": "https://flowteam24.ru/",
+            "logo": {"@type": "ImageObject", "url": "https://flowteam24.ru/favicon-192.png"},
+        },
+    }
+    ld_breadcrumbs = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "FlowTeam", "item": "https://flowteam24.ru/"},
+            {"@type": "ListItem", "position": 2, "name": "Новости", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 3, "name": raw_title, "item": url},
+        ],
     }
     prefill = html.escape(
         f"Интересует разработка решения по теме новости: «{item.get('title', '')}». Хотим обсудить бота, мини-приложение или автоматизацию.",
@@ -104,24 +135,33 @@ def render_article(item: dict, others: list) -> str:
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} — Новости FlowTeam</title>
-    <meta name="description" content="{summary}" />
+    <title>{page_title}</title>
+    <meta name="description" content="{meta_desc}" />
+    <meta name="keywords" content="{keywords}" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="{url}" />
     <link rel="icon" href="https://flowteam24.ru/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="FlowTeam Новости" />
     <meta property="og:url" content="{url}" />
     <meta property="og:title" content="{title}" />
-    <meta property="og:description" content="{summary}" />
+    <meta property="og:description" content="{meta_desc}" />
     <meta property="og:image" content="{html.escape(image_abs, quote=True)}" />
+    <meta property="article:published_time" content="{html.escape(iso_dt, quote=True)}" />
+    <meta property="article:modified_time" content="{html.escape(iso_dt, quote=True)}" />
+    <meta property="article:section" content="{tag}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{title}" />
-    <meta name="twitter:description" content="{summary}" />
+    <meta name="twitter:description" content="{meta_desc}" />
     <meta name="twitter:image" content="{html.escape(image_abs, quote=True)}" />
     <link rel="stylesheet" href="/theme.css?v=12" />
     <link rel="stylesheet" href="/page.css?v=2" />
     <script type="application/ld+json">
 {json.dumps(ld_article, ensure_ascii=False, indent=2)}
+    </script>
+    <script type="application/ld+json">
+{json.dumps(ld_breadcrumbs, ensure_ascii=False, indent=2)}
     </script>
   </head>
   <body>
@@ -165,7 +205,7 @@ def render_article(item: dict, others: list) -> str:
         <h1 class="article-title">{title}</h1>
         <p class="article-lead">{summary}</p>
         <div class="article-cover">
-          <img src="{html.escape(image_page, quote=True)}" alt="{title}" />
+          <img src="{html.escape(image_page, quote=True)}" alt="{title}" decoding="async" fetchpriority="high" />
         </div>
         <div class="article-content">
 {body_html}{source_html}
