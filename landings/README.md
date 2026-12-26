@@ -13,6 +13,7 @@
 | `support/` | Поддержка 24/7 | https://support.flowteam24.ru/ |
 | `terminal/` | Полноэкранный терминал-диалог | https://terminal.flowteam24.ru/ |
 | `max/` | Разработка для MAX (мини-приложения и боты) | https://max.flowteam24.ru/ |
+| `news/` | IT-новости из `news.json` (ежедневное обновление в 12:00) | https://news.flowteam24.ru/ |
 
 Прод-root: `/var/www/flowteam-lp/<host>/` · nginx: `flowteam24-lp.conf` · cert: `flowteam-lp-0001`
 
