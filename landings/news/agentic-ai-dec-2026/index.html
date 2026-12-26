@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Компании отказываются от статичных FAQ-ботов в пользу систем, которые сами ведут клиента по воронке, обновляют CRM, ставят задачи команде и закрывают…" />
     <meta name="twitter:image" content="https://news.flowteam24.ru/assets/agentic-ai.jpg" />
     <link rel="stylesheet" href="/theme.css?v=12" />
-    <link rel="stylesheet" href="/page.css?v=2" />
+    <link rel="stylesheet" href="/page.css?v=3" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,6 +122,13 @@
         <div class="article-meta">
           <span class="news-tag">ИИ-агенты · автоматизация</span>
           <time class="news-date" datetime="2026-12-26">26 декабря 2026</time>
+          <span class="news-views" title="Просмотров" aria-label="Просмотров">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span id="article-views-count">–</span>
+          </span>
         </div>
         <h1 class="article-title">Бизнес массово переходит от простых чат-ботов к автономным ИИ-агентам</h1>
         <p class="article-lead">Компании отказываются от статичных FAQ-ботов в пользу систем, которые сами ведут клиента по воронке, обновляют CRM, ставят задачи команде и закрывают типовые обращения без ручного контроля.</p>
@@ -233,5 +240,16 @@
     </footer>
 
     <script src="/lp.js?v=12"></script>
+    <script>
+      (() => {
+        const el = document.getElementById("article-views-count");
+        fetch("/api/news-views/agentic-ai-dec-2026", { method: "POST" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (el && d && typeof d.views === "number") el.textContent = String(d.views);
+          })
+          .catch(() => {});
+      })();
+    </script>
   </body>
 </html>

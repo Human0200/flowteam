@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Покупатели всё чаще сравнивают предложения, задают вопросы и оформляют предзаказы прямо в диалоге. Бизнесы, у которых есть мини-приложение или бот с…" />
     <meta name="twitter:image" content="https://news.flowteam24.ru/assets/ai-messengers.jpg" />
     <link rel="stylesheet" href="/theme.css?v=12" />
-    <link rel="stylesheet" href="/page.css?v=2" />
+    <link rel="stylesheet" href="/page.css?v=3" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -122,6 +122,13 @@
         <div class="article-meta">
           <span class="news-tag">мессенджеры · боты · продажи</span>
           <time class="news-date" datetime="2026-12-25">25 декабря 2026</time>
+          <span class="news-views" title="Просмотров" aria-label="Просмотров">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span id="article-views-count">–</span>
+          </span>
         </div>
         <h1 class="article-title">До 20% покупателей выбирают товары через чат-ботов и ИИ-ассистентов</h1>
         <p class="article-lead">Покупатели всё чаще сравнивают предложения, задают вопросы и оформляют предзаказы прямо в диалоге. Бизнесы, у которых есть мини-приложение или бот с каталогом, забирают горячий спрос быстрее конкурентов.</p>
@@ -233,5 +240,16 @@
     </footer>
 
     <script src="/lp.js?v=12"></script>
+    <script>
+      (() => {
+        const el = document.getElementById("article-views-count");
+        fetch("/api/news-views/ai-buyers-messengers-2026", { method: "POST" })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (el && d && typeof d.views === "number") el.textContent = String(d.views);
+          })
+          .catch(() => {});
+      })();
+    </script>
   </body>
 </html>

@@ -156,7 +156,7 @@ def render_article(item: dict, others: list) -> str:
     <meta name="twitter:description" content="{meta_desc}" />
     <meta name="twitter:image" content="{html.escape(image_abs, quote=True)}" />
     <link rel="stylesheet" href="/theme.css?v=12" />
-    <link rel="stylesheet" href="/page.css?v=2" />
+    <link rel="stylesheet" href="/page.css?v=3" />
     <script type="application/ld+json">
 {json.dumps(ld_article, ensure_ascii=False, indent=2)}
     </script>
@@ -201,6 +201,13 @@ def render_article(item: dict, others: list) -> str:
         <div class="article-meta">
           <span class="news-tag">{tag}</span>
           <time class="news-date" datetime="{date_iso}">{date_ru}</time>
+          <span class="news-views" title="Просмотров" aria-label="Просмотров">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <span id="article-views-count">–</span>
+          </span>
         </div>
         <h1 class="article-title">{title}</h1>
         <p class="article-lead">{summary}</p>
@@ -287,6 +294,17 @@ def render_article(item: dict, others: list) -> str:
     </footer>
 
     <script src="/lp.js?v=12"></script>
+    <script>
+      (() => {{
+        const el = document.getElementById("article-views-count");
+        fetch("/api/news-views/{slug}", {{ method: "POST" }})
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {{
+            if (el && d && typeof d.views === "number") el.textContent = String(d.views);
+          }})
+          .catch(() => {{}});
+      }})();
+    </script>
   </body>
 </html>
 """

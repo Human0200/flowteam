@@ -457,3 +457,28 @@ body.modal-open {
   font-size: 0.98rem;
   line-height: 1.35;
 }
+
+/* View counter eye badge */
+.news-card__meta-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.news-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.news-views svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  flex-shrink: 0;
+  opacity: 0.85;
+}

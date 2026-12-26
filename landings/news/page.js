@@ -9,9 +9,31 @@
     return d.toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
   }
 
+  function articleSlug(item) {
+    return String(item.id || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   function articleUrl(item) {
-    const slug = String(item.id || "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
-    return `/${slug}/`;
+    return `/${articleSlug(item)}/`;
+  }
+
+  function createEyeIcon() {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke-width", "1.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(ns, "path");
+    path.setAttribute("d", "M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z");
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", "12");
+    circle.setAttribute("cy", "12");
+    circle.setAttribute("r", "3");
+    svg.append(path, circle);
+    return svg;
   }
 
   function orderFromItem(item) {
@@ -24,7 +46,7 @@
     setTimeout(() => textarea?.focus(), 420);
   }
 
-  function renderCards(list) {
+  function renderCards(list, viewsMap) {
     if (!grid) return;
     grid.textContent = "";
 
@@ -37,7 +59,9 @@
     }
 
     list.forEach((item) => {
-      const href = articleUrl(item);
+      const slug = articleSlug(item);
+      const href = `/${slug}/`;
+      const views = Number(viewsMap?.[slug] || 0);
       const card = document.createElement("article");
       card.className = "news-card";
 
@@ -60,10 +84,24 @@
       const tag = document.createElement("span");
       tag.className = "news-tag";
       tag.textContent = item.tag || "новости it";
+
+      const metaRight = document.createElement("span");
+      metaRight.className = "news-card__meta-right";
+
+      const viewsBadge = document.createElement("span");
+      viewsBadge.className = "news-views";
+      viewsBadge.setAttribute("title", "Просмотров");
+      viewsBadge.setAttribute("aria-label", `Просмотров: ${views}`);
+      const viewsNum = document.createElement("span");
+      viewsNum.textContent = String(views);
+      viewsBadge.append(createEyeIcon(), viewsNum);
+
       const date = document.createElement("span");
       date.className = "news-date";
       date.textContent = formatDate(item.date);
-      meta.append(tag, date);
+
+      metaRight.append(viewsBadge, date);
+      meta.append(tag, metaRight);
 
       const title = document.createElement("h3");
       title.className = "news-card__title";
@@ -105,15 +143,19 @@
     });
   }
 
-  fetch("news.json", { cache: "no-store" })
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
-    .then((data) => {
+  const newsReq = fetch("news.json", { cache: "no-store" }).then((r) => {
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  });
+  const viewsReq = fetch("/api/news-views", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}));
+
+  Promise.all([newsReq, viewsReq])
+    .then(([data, viewsMap]) => {
       const items = Array.isArray(data.items) ? data.items : [];
       if (countEl) countEl.textContent = `Материалов: ${items.length}`;
-      renderCards(items);
+      renderCards(items, viewsMap);
     })
     .catch(() => {
       if (!grid) return;
