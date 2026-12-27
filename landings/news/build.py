@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Генератор отдельных SEO-страниц новостей и sitemap.xml из landings/news/news.json."""
+"""Генератор SEO-страниц новостей, SSR-ленты index.html, sitemap.xml, news-sitemap.xml и rss.xml."""
 import datetime
+import email.utils
 import html
 import json
 import pathlib
@@ -8,6 +9,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 BASE_URL = "https://news.flowteam24.ru"
+INDEXNOW_KEY = "flowteamnewsindexnow20261227"
 MONTHS_RU = [
     "", "января", "февраля", "марта", "апреля", "мая", "июня",
     "июля", "августа", "сентября", "октября", "ноября", "декабря",
@@ -20,6 +22,15 @@ def format_date_ru(iso: str) -> str:
         return f"{d.day} {MONTHS_RU[d.month]} {d.year}"
     except Exception:
         return iso
+
+
+def rfc822_date(iso: str) -> str:
+    try:
+        d = datetime.date.fromisoformat(iso)
+        dt = datetime.datetime(d.year, d.month, d.day, 12, 0, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=3)))
+        return email.utils.format_datetime(dt)
+    except Exception:
+        return email.utils.format_datetime(datetime.datetime.now(datetime.timezone.utc))
 
 
 def safe_slug(raw: str) -> str:
@@ -35,12 +46,69 @@ def trim_meta(text: str, max_len: int = 158) -> str:
     return cut + "…"
 
 
+def make_page_title(raw_title: str, max_len: int = 70) -> str:
+    suffix = " | FlowTeam"
+    full = f"{raw_title}{suffix}"
+    if len(full) <= max_len:
+        return full
+    if len(raw_title) <= max_len:
+        return raw_title
+    cut = raw_title[: max_len - 1].rsplit(" ", 1)[0].rstrip(" ,.;:–—")
+    return cut + "…"
+
+
+def render_feed_card(item: dict) -> str:
+    slug = safe_slug(item["id"])
+    href = f"/{slug}/"
+    title = html.escape(item.get("title", ""))
+    summary = html.escape(item.get("summary", ""))
+    tag = html.escape(item.get("tag", "новости it"))
+    date_iso = html.escape(item.get("date", ""))
+    date_ru = html.escape(format_date_ru(item.get("date", "")))
+    img_rel = item.get("image", "").lstrip("/")
+    img_src = f"/{img_rel}" if img_rel and not img_rel.startswith("http") else img_rel
+    cta = html.escape(
+        item.get("ctaText") or "Разработаем бота, мини-приложение или автоматизацию под эту задачу."
+    )
+    order_title = html.escape(item.get("title", ""), quote=True)
+
+    return f"""          <article class="news-card" data-slug="{slug}">
+            <a href="{href}" class="news-card__media" aria-label="Открыть новость: {order_title}">
+              <img src="{html.escape(img_src, quote=True)}" alt="{order_title}" loading="lazy" decoding="async" />
+            </a>
+            <div class="news-card__body">
+              <div class="news-card__meta">
+                <span class="news-tag">{tag}</span>
+                <span class="news-card__meta-right">
+                  <span class="news-views" data-views-for="{slug}" title="Просмотров" aria-label="Просмотров: 0">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z" />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span>0</span>
+                  </span>
+                  <time class="news-date" datetime="{date_iso}">{date_ru}</time>
+                </span>
+              </div>
+              <h3 class="news-card__title"><a href="{href}">{title}</a></h3>
+              <p class="news-card__summary">{summary}</p>
+              <div class="news-card__cta">
+                <p>{cta}</p>
+                <div class="news-card__actions">
+                  <a href="{href}" class="btn btn-ghost">Читать статью</a>
+                  <button type="button" class="btn btn-primary" data-order-title="{order_title}">Обсудить решение</button>
+                </div>
+              </div>
+            </div>
+          </article>"""
+
+
 def render_article(item: dict, others: list) -> str:
     slug = safe_slug(item["id"])
     url = f"{BASE_URL}/{slug}/"
     raw_title = item.get("title", "Новость IT")
     title = html.escape(raw_title)
-    page_title = html.escape(f"{raw_title} | FlowTeam")
+    page_title = html.escape(make_page_title(raw_title, 70))
     raw_summary = item.get("summary", "")
     summary = html.escape(raw_summary)
     meta_desc = html.escape(trim_meta(raw_summary, 158))
@@ -126,7 +194,7 @@ def render_article(item: dict, others: list) -> str:
         ],
     }
     prefill = html.escape(
-        f"Интересует разработка решения по теме новости: «{item.get('title', '')}». Хотим обсудить бота, мини-приложение или автоматизацию.",
+        f"Интересует разработка решения по теме новости: «{raw_title}». Хотим обсудить бота, мини-приложение или автоматизацию.",
         quote=True,
     )
 
@@ -140,6 +208,7 @@ def render_article(item: dict, others: list) -> str:
     <meta name="keywords" content="{keywords}" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="{url}" />
+    <link rel="alternate" type="application/rss+xml" title="Новости FlowTeam" href="{BASE_URL}/rss.xml" />
     <link rel="icon" href="https://flowteam24.ru/favicon.ico" />
     <meta property="og:type" content="article" />
     <meta property="og:locale" content="ru_RU" />
@@ -310,6 +379,143 @@ def render_article(item: dict, others: list) -> str:
 """
 
 
+def update_index_html(items: list):
+    idx_path = ROOT / "index.html"
+    src = idx_path.read_text(encoding="utf-8")
+
+    # 1. Inject SSR cards into #news-grid
+    cards_html = "\n".join(render_feed_card(item) for item in items)
+    grid_pattern = re.compile(r'(<div class="news-grid" id="news-grid"[^>]*>)(.*?)(</div>)', re.S)
+    if grid_pattern.search(src):
+        src = grid_pattern.sub(rf'\1\n{cards_html}\n        \3', src, count=1)
+
+    # 2. Update count text statically
+    src = re.sub(
+        r'<p class="feed-count" id="news-count">.*?</p>',
+        f'<p class="feed-count" id="news-count">Материалов: {len(items)}</p>',
+        src,
+        count=1,
+    )
+
+    # 3. Ensure RSS autodiscovery link in <head>
+    if 'application/rss+xml' not in src:
+        src = src.replace(
+            '<link rel="canonical" href="https://news.flowteam24.ru/" />',
+            f'<link rel="canonical" href="https://news.flowteam24.ru/" />\n    <link rel="alternate" type="application/rss+xml" title="Новости FlowTeam" href="{BASE_URL}/rss.xml" />',
+            1,
+        )
+
+    # 4. Inject/refresh ItemList JSON-LD inside index.html
+    ld_itemlist = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Свежие новости IT и автоматизации — FlowTeam",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i + 1,
+                "url": f"{BASE_URL}/{safe_slug(item['id'])}/",
+                "name": item.get("title", ""),
+            }
+            for i, item in enumerate(items)
+        ],
+    }
+    itemlist_tag = (
+        '    <script type="application/ld+json" id="ld-itemlist">\n'
+        + json.dumps(ld_itemlist, ensure_ascii=False, indent=2)
+        + "\n    </script>"
+    )
+    if 'id="ld-itemlist"' in src:
+        src = re.sub(
+            r'    <script type="application/ld\+json" id="ld-itemlist">.*?</script>',
+            itemlist_tag,
+            src,
+            flags=re.S,
+        )
+    else:
+        src = src.replace("  </head>", itemlist_tag + "\n  </head>", 1)
+
+    idx_path.write_text(src, encoding="utf-8")
+    print("updated index.html (SSR cards + ItemList JSON-LD + RSS link)")
+
+
+def write_rss(items: list):
+    rss_items = []
+    for item in items[:20]:
+        slug = safe_slug(item["id"])
+        url = f"{BASE_URL}/{slug}/"
+        title = html.escape(item.get("title", ""))
+        desc = html.escape(item.get("summary", ""))
+        pub = rfc822_date(item.get("date", ""))
+        rss_items.append(
+            f"    <item>\n"
+            f"      <title>{title}</title>\n"
+            f"      <link>{url}</link>\n"
+            f"      <guid isPermaLink=\"true\">{url}</guid>\n"
+            f"      <pubDate>{pub}</pubDate>\n"
+            f"      <description>{desc}</description>\n"
+            f"    </item>"
+        )
+    rss = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "  <channel>\n"
+        "    <title>Новости IT и автоматизации бизнеса — FlowTeam</title>\n"
+        f"    <link>{BASE_URL}/</link>\n"
+        f'    <atom:link href="{BASE_URL}/rss.xml" rel="self" type="application/rss+xml" />\n'
+        "    <description>Ежедневные новости IT, ИИ, ботов, мини-приложений MAX, CRM и автоматизации.</description>\n"
+        "    <language>ru</language>\n"
+        + "\n".join(rss_items)
+        + "\n  </channel>\n</rss>\n"
+    )
+    (ROOT / "rss.xml").write_text(rss, encoding="utf-8")
+    print("updated rss.xml")
+
+
+def write_news_sitemap(items: list, updated: str):
+    # Google News sitemap: articles from the last 2 days (fallback to newest 5 if none)
+    today = datetime.date.today()
+    recent = []
+    for item in items:
+        try:
+            d = datetime.date.fromisoformat(item.get("date", ""))
+            if (today - d).days <= 2:
+                recent.append(item)
+        except Exception:
+            pass
+    if not recent:
+        recent = items[:5]
+
+    entries = []
+    for item in recent:
+        slug = safe_slug(item["id"])
+        url = f"{BASE_URL}/{slug}/"
+        title = html.escape(item.get("title", ""))
+        pub_dt = f"{item.get('date') or updated}T12:00:00+03:00"
+        entries.append(
+            f"  <url>\n"
+            f"    <loc>{url}</loc>\n"
+            f"    <news:news>\n"
+            f"      <news:publication>\n"
+            f"        <news:name>FlowTeam Новости</news:name>\n"
+            f"        <news:language>ru</news:language>\n"
+            f"      </news:publication>\n"
+            f"      <news:publication_date>{pub_dt}</news:publication_date>\n"
+            f"      <news:title>{title}</news:title>\n"
+            f"    </news:news>\n"
+            f"  </url>"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+        '        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">\n'
+        + "\n".join(entries)
+        + "\n</urlset>\n"
+    )
+    (ROOT / "news-sitemap.xml").write_text(xml, encoding="utf-8")
+    print(f"updated news-sitemap.xml ({len(recent)} recent items)")
+
+
 def main():
     data = json.loads((ROOT / "news.json").read_text(encoding="utf-8"))
     items = data.get("items") or []
@@ -339,6 +545,10 @@ def main():
     )
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     print("updated sitemap.xml")
+
+    update_index_html(items)
+    write_rss(items)
+    write_news_sitemap(items, updated)
 
 
 if __name__ == "__main__":

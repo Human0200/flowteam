@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Новости IT и автоматизации бизнеса — FlowTeam</title>
+    <link>https://news.flowteam24.ru/</link>
+    <atom:link href="https://news.flowteam24.ru/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Ежедневные новости IT, ИИ, ботов, мини-приложений MAX, CRM и автоматизации.</description>
+    <language>ru</language>
+    <item>
+      <title>Google тестирует рекламу в ИИ-поиске: Gemini будет аргументировать выбор товара</title>
+      <link>https://news.flowteam24.ru/gemini-ai-search-ads-dec-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/gemini-ai-search-ads-dec-2026/</guid>
+      <pubDate>Sun, 27 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Google готовит формат Intentional Discovery: в AI Overviews и AI Mode Gemini объяснит выбор товара пользователю на фоне роста zero-click поиска.</description>
+    </item>
+    <item>
+      <title>«Яндекс» выступил за свободный выбор ИИ-моделей для бизнеса</title>
+      <link>https://news.flowteam24.ru/yandex-ai-choice-dec-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/yandex-ai-choice-dec-2026/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+      <description>В «Яндексе» раскритиковали обязательный переход на отечественный ИИ: компании должны свободно выбирать модели под бизнес-задачи и безопасность.</description>
+    </item>
+    <item>
+      <title>В России могут обнулить НДС на удалённый доступ к ИИ-платформам в 2027 году</title>
+      <link>https://news.flowteam24.ru/ai-zero-vat-2027/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/ai-zero-vat-2027/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Минцифры рассматривает снижение НДС до 0% на удалённый доступ к ИИ-платформам и облачным сервисам в 2027 году. Для бизнеса это удешевит внедрение ИИ.</description>
+    </item>
+    <item>
+      <title>В мессенджер MAX встроят инструменты искусственного интеллекта</title>
+      <link>https://news.flowteam24.ru/max-ai-tools-dec-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/max-ai-tools-dec-2026/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Руководство мессенджера MAX объявило о планах внедрить встроенные ИИ-инструменты по аналогии с Telegram. Для бизнеса это сигнал заранее запускать ботов, мини-приложения и интеграции с CRM в быстрорастущей экосистеме.</description>
+    </item>
+    <item>
+      <title>Бизнес массово переходит от простых чат-ботов к автономным ИИ-агентам</title>
+      <link>https://news.flowteam24.ru/agentic-ai-dec-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/agentic-ai-dec-2026/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Компании отказываются от статичных FAQ-ботов в пользу систем, которые сами ведут клиента по воронке, обновляют CRM, ставят задачи команде и закрывают типовые обращения без ручного контроля.</description>
+    </item>
+    <item>
+      <title>До 20% покупателей выбирают товары через чат-ботов и ИИ-ассистентов</title>
+      <link>https://news.flowteam24.ru/ai-buyers-messengers-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/ai-buyers-messengers-2026/</guid>
+      <pubDate>Fri, 25 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Покупатели всё чаще сравнивают предложения, задают вопросы и оформляют предзаказы прямо в диалоге. Бизнесы, у которых есть мини-приложение или бот с каталогом, забирают горячий спрос быстрее конкурентов.</description>
+    </item>
+    <item>
+      <title>«Теневой ИИ» в компаниях: почему бизнесу нужны собственные контуры автоматизации</title>
+      <link>https://news.flowteam24.ru/shadow-ai-security-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/shadow-ai-security-2026/</guid>
+      <pubDate>Thu, 24 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Сотрудники всё чаще загружают рабочие документы и клиентские данные в личные аккаунты нейросетей. Компании переводят процессы в контролируемые CRM, self-hosted n8n и закрытые боты с разграничением прав.</description>
+    </item>
+  </channel>
+</rss>

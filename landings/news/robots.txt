@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://news.flowteam24.ru/sitemap.xml
+Sitemap: https://news.flowteam24.ru/news-sitemap.xml
+Host: https://news.flowteam24.ru
