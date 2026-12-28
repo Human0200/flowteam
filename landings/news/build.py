@@ -248,10 +248,15 @@ def render_article(item: dict, others: list) -> str:
       </a>
       <nav class="nav-desktop" aria-label="Навигация">
         <a href="/">Все новости</a>
-        <a href="#contact">Обсудить решение</a>
+        <a href="#contact">Контакт</a>
+        <a href="https://sites.flowteam24.ru/">Разработка сайтов</a>
+        <a href="https://bots.flowteam24.ru/">Разработка ботов</a>
         <a href="https://max.flowteam24.ru/">Разработка под MAX</a>
+        <a href="https://crmdev.flowteam24.ru/">Разработка CRM</a>
+        <a href="https://auto.flowteam24.ru/">Автоматизация бизнеса</a>
+        <a href="https://support.flowteam24.ru/">Поддержка 24/7</a>
       </nav>
-      <a class="header-cta" href="#contact">Заказать решение</a>
+      <a class="header-cta" href="https://terminal.flowteam24.ru/">Сформировать проект</a>
       <button class="nav-toggle" type="button" aria-label="Открыть меню" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -259,9 +264,14 @@ def render_article(item: dict, others: list) -> str:
 
     <div class="mobile-nav" id="mobile-nav" hidden>
       <a href="/">Все новости</a>
-      <a href="#contact">Обсудить решение</a>
+      <a href="#contact">Контакт</a>
+      <a href="https://sites.flowteam24.ru/">Разработка сайтов</a>
+      <a href="https://bots.flowteam24.ru/">Разработка ботов</a>
       <a href="https://max.flowteam24.ru/">Разработка под MAX</a>
-      <a class="mobile-nav-cta" href="#contact">Заказать решение</a>
+      <a href="https://crmdev.flowteam24.ru/">Разработка CRM</a>
+      <a href="https://auto.flowteam24.ru/">Автоматизация бизнеса</a>
+      <a href="https://support.flowteam24.ru/">Поддержка 24/7</a>
+      <a class="mobile-nav-cta" href="https://terminal.flowteam24.ru/">Сформировать проект</a>
     </div>
 
     <main id="top">
@@ -362,7 +372,7 @@ def render_article(item: dict, others: list) -> str:
       </div>
     </footer>
 
-    <script src="/lp.js?v=12"></script>
+    <script src="/lp.js?v=13"></script>
     <script>
       (() => {{
         const el = document.getElementById("article-views-count");

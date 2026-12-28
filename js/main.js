@@ -456,7 +456,7 @@ function renderCards() {
   });
 }
 
-fetch("works.json")
+fetch("works.json?v=2", { cache: "no-store" })
   .then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();

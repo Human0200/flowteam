@@ -56,15 +56,4 @@
       <news:title>Бизнес массово переходит от простых чат-ботов к автономным ИИ-агентам</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://news.flowteam24.ru/ai-buyers-messengers-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-25T12:00:00+03:00</news:publication_date>
-      <news:title>До 20% покупателей выбирают товары через чат-ботов и ИИ-ассистентов</news:title>
-    </news:news>
-  </url>
 </urlset>

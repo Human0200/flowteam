@@ -328,3 +328,18 @@ if (form && note) {
     });
   });
 })();
+
+(() => {
+  if (!document.querySelector('link[href^="/chat-widget.css"]')) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "/chat-widget.css?v=5";
+    document.head.appendChild(link);
+  }
+  if (!window.__ftChatWidgetInit && !document.querySelector('script[src^="/chat-widget.js"]')) {
+    const script = document.createElement("script");
+    script.src = "/chat-widget.js?v=5";
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+})();
