@@ -2,6 +2,39 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.flowteam24.ru/skolko-stoit-telegram-bot-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>FlowTeam Новости</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00+03:00</news:publication_date>
+      <news:title>Сколько стоит разработка Telegram-бота в 2026 году: разбор цен и сроков</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.flowteam24.ru/bitrix24-ili-svoya-crm-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>FlowTeam Новости</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00+03:00</news:publication_date>
+      <news:title>Bitrix24, AmoCRM или своя CRM: что выбрать бизнесу в 2026 году</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://news.flowteam24.ru/mini-prilozhenie-max-dlya-biznesa/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>FlowTeam Новости</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-28T12:00:00+03:00</news:publication_date>
+      <news:title>Как запустить мини-приложение в MAX для бизнеса: сценарии, сроки и стоимость</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.flowteam24.ru/sber-gigaagent-gigachat-4-dec-2026/</loc>
     <news:news>
       <news:publication>
