@@ -103,9 +103,29 @@ def render_feed_card(item: dict) -> str:
           </article>"""
 
 
+def pick_related_service(item: dict) -> tuple[str, str]:
+    haystack = " ".join([
+        item.get("tag", ""),
+        item.get("title", ""),
+        item.get("summary", ""),
+    ]).lower()
+    if "max" in haystack:
+        return ("Разработка для MAX — мини-приложения и боты", "https://max.flowteam24.ru/")
+    if any(k in haystack for k in ("сайт", "поиск", "seo", "магазин")):
+        return ("Разработка сайтов, лендингов и интернет-магазинов", "https://sites.flowteam24.ru/")
+    if any(k in haystack for k in ("crm", "bitrix", "amocrm", "безопасн")):
+        return ("Внедрение и разработка CRM", "https://crmdev.flowteam24.ru/")
+    if any(k in haystack for k in ("бот", "мессенджер", "telegram", "чат-бот")):
+        return ("Разработка ботов Telegram, WhatsApp и MAX", "https://bots.flowteam24.ru/")
+    if any(k in haystack for k in ("автоматиз", "агент", "n8n", "процесс")):
+        return ("Автоматизация бизнеса на n8n и Salebot", "https://auto.flowteam24.ru/")
+    return ("Сформировать проект в FlowTeam", "https://terminal.flowteam24.ru/")
+
+
 def render_article(item: dict, others: list) -> str:
     slug = safe_slug(item["id"])
     url = f"{BASE_URL}/{slug}/"
+    svc_label, svc_url = pick_related_service(item)
     raw_title = item.get("title", "Новость IT")
     title = html.escape(raw_title)
     page_title = html.escape(make_page_title(raw_title, 70))
@@ -232,6 +252,19 @@ def render_article(item: dict, others: list) -> str:
     <script type="application/ld+json">
 {json.dumps(ld_breadcrumbs, ensure_ascii=False, indent=2)}
     </script>
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){{
+        m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {{if (document.scripts[j].src === r) {{ return; }}}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      }})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116094063', 'ym');
+
+      ym(116094063, 'init', {{ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true}});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/116094063" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
   </head>
   <body>
     <div class="grid-bg" aria-hidden="true"></div>
@@ -298,6 +331,7 @@ def render_article(item: dict, others: list) -> str:
         </div>
         <div class="news-cta-box article-cta">
           <p>{cta_text}</p>
+          <p style="margin-top:8px;font-size:14px;opacity:0.85;">По теме: <a href="{html.escape(svc_url, quote=True)}" style="color:#f0e14a;text-decoration:underline;">{html.escape(svc_label)}</a></p>
           <a class="btn btn-primary" href="#contact">Обсудить разработку →</a>
         </div>
       </article>

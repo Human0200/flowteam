@@ -179,6 +179,19 @@
 
     <link rel="stylesheet" href="css/styles.css?v=14" />
     <link rel="stylesheet" href="css/chat-widget.css?v=5" />
+      <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116094063', 'ym');
+
+      ym(116094063, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/116094063" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
   </head>
   <body>
     <div class="grid-bg" aria-hidden="true"></div>
@@ -452,7 +465,44 @@
          </div> -->
 
         <!-- Карточки рендерятся из works.json -->
-        <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div class="portfolio-grid" id="portfolio-grid">
+          <article class="portfolio-card" data-work="0">
+            <span class="portfolio-tag">1c-bitrix · отзывы · виджет</span>
+            <h3><a href="/cases/yandex-maps-reviews-widget/" style="color:inherit;text-decoration:none;">Отзывы с Яндекс.Карт на сайт</a></h3>
+            <p>Виджет с реальными отзывами с Яндекс.Карт — доверие клиентов и рост конверсии.</p>
+            <a class="portfolio-view" href="/cases/yandex-maps-reviews-widget/">смотреть →</a>
+          </article>
+          <article class="portfolio-card" data-work="1">
+            <span class="portfolio-tag">1c-bitrix · отзывы · виджет</span>
+            <h3><a href="/cases/2gis-reviews-widget/" style="color:inherit;text-decoration:none;">Отзывы с 2ГИС на сайт</a></h3>
+            <p>Рейтинг и реальные отзывы с 2ГИС — виджет на сайте, который повышает доверие.</p>
+            <a class="portfolio-view" href="/cases/2gis-reviews-widget/">смотреть →</a>
+          </article>
+          <article class="portfolio-card" data-work="2">
+            <span class="portfolio-tag">1c-bitrix · bitrix24 · crm</span>
+            <h3><a href="/cases/bitrix-to-bitrix24-orders-sync/" style="color:inherit;text-decoration:none;">Интеграция заказов 1С-Битрикс в Битрикс24</a></h3>
+            <p>Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени.</p>
+            <a class="portfolio-view" href="/cases/bitrix-to-bitrix24-orders-sync/">смотреть →</a>
+          </article>
+          <article class="portfolio-card" data-work="3">
+            <span class="portfolio-tag">custom crm · kwork · задачи</span>
+            <h3><a href="/cases/it-sales-crm/" style="color:inherit;text-decoration:none;">IT Sales CRM — продажи и задачи в одном окне</a></h3>
+            <p>Своя CRM для IT-продаж: заявки с бирж, воронка, задачи команды и переписка с клиентом.</p>
+            <a class="portfolio-view" href="/cases/it-sales-crm/">смотреть →</a>
+          </article>
+          <article class="portfolio-card" data-work="4">
+            <span class="portfolio-tag">telegram · бот · kwork</span>
+            <h3><a href="/cases/dobrolap-telegram-booking-bot/" style="color:inherit;text-decoration:none;">Telegram-бот бронирования зоогостиницы</a></h3>
+            <p>Полный цикл заявки в Telegram: анкета питомцев, подбор комнаты, цены и подтверждение владельцем.</p>
+            <a class="portfolio-view" href="/cases/dobrolap-telegram-booking-bot/">смотреть →</a>
+          </article>
+          <article class="portfolio-card" data-work="5">
+            <span class="portfolio-tag">telegram · ocr · react · python</span>
+            <h3><a href="/cases/shtraf-osporit-telegram-ocr/" style="color:inherit;text-decoration:none;">Штраф.Оспорить — Telegram-сервис и веб-админка</a></h3>
+            <p>Сервис обжалования штрафов ГИБДД: приём постановлений в Telegram, OCR-распознавание, юридический движок правил и админ-панель.</p>
+            <a class="portfolio-view" href="/cases/shtraf-osporit-telegram-ocr/">смотреть →</a>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="faq">
@@ -579,7 +629,7 @@
       <img class="lightbox-img" id="lightbox-img" alt="" />
     </div>
 
-    <script src="js/main.js?v=23"></script>
+    <script src="js/main.js?v=24"></script>
     <script src="js/chat-widget.js?v=5" defer></script>
   </body>
 </html>

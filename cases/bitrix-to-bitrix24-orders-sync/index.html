@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Интеграция заказов 1С-Битрикс в Битрикс24 — кейс FlowTeam</title>
+    <meta name="description" content="Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://flowteam24.ru/cases/bitrix-to-bitrix24-orders-sync/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="FlowTeam" />
+    <meta property="og:url" content="https://flowteam24.ru/cases/bitrix-to-bitrix24-orders-sync/" />
+    <meta property="og:title" content="Интеграция заказов 1С-Битрикс в Битрикс24" />
+    <meta property="og:description" content="Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени." />
+    <meta property="og:image" content="https://flowteam24.ru/assets/work-bx24-sync-1.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Интеграция заказов 1С-Битрикс в Битрикс24" />
+    <meta name="twitter:description" content="Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени." />
+    <meta name="twitter:image" content="https://flowteam24.ru/assets/work-bx24-sync-1.jpg" />
+    <link rel="stylesheet" href="/css/styles.css?v=23" />
+    <link rel="stylesheet" href="/css/cases.css?v=1" />
+    <link rel="stylesheet" href="/css/chat-widget.css?v=5" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Интеграция заказов 1С-Битрикс в Битрикс24",
+  "description": "Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени.",
+  "image": [
+    "https://flowteam24.ru/assets/work-bx24-sync-1.jpg",
+    "https://flowteam24.ru/assets/work-bx24-sync-2.jpg",
+    "https://flowteam24.ru/assets/work-bx24-sync-3.jpg",
+    "https://flowteam24.ru/assets/work-bx24-sync-4.jpg"
+  ],
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "author": {
+    "@type": "Organization",
+    "name": "FlowTeam",
+    "url": "https://flowteam24.ru"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "FlowTeam",
+    "url": "https://flowteam24.ru"
+  },
+  "mainEntityOfPage": "https://flowteam24.ru/cases/bitrix-to-bitrix24-orders-sync/"
+}
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "FlowTeam",
+      "item": "https://flowteam24.ru/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Кейсы",
+      "item": "https://flowteam24.ru/cases/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Интеграция заказов 1С-Битрикс в Битрикс24",
+      "item": "https://flowteam24.ru/cases/bitrix-to-bitrix24-orders-sync/"
+    }
+  ]
+}
+    </script>
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=116094063', 'ym');
+
+      ym(116094063, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    </script>
+    <noscript><div><img src="https://mc.yandex.ru/watch/116094063" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+    <!-- /Yandex.Metrika counter -->
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="/" aria-label="FlowTeam">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" fill="#fff" />
+            <path fill="#0a0a0a" d="M7 6.5h14v3H10.5v3H19v3h-8.5v6H7v-15z" />
+          </svg>
+        </span>
+        <span class="logo-text">FlowTeam</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Навигация">
+        <a href="/cases/">Все кейсы</a>
+        <a href="https://sites.flowteam24.ru/">Разработка сайтов</a>
+        <a href="https://bots.flowteam24.ru/">Разработка ботов</a>
+        <a href="https://max.flowteam24.ru/">Разработка под MAX</a>
+        <a href="https://crmdev.flowteam24.ru/">Разработка CRM</a>
+        <a href="https://auto.flowteam24.ru/">Автоматизация бизнеса</a>
+        <a href="https://support.flowteam24.ru/">Поддержка 24/7</a>
+        <a href="https://news.flowteam24.ru/">Новости</a>
+      </nav>
+      <a class="header-cta" href="https://terminal.flowteam24.ru/">Сформировать проект</a>
+    </header>
+    <main class="cases-wrap">
+      <nav class="cases-breadcrumbs" aria-label="Хлебные крошки">
+        <a href="/">Главная</a><span>/</span>
+        <a href="/cases/">Кейсы</a><span>/</span>
+        <span>Интеграция заказов 1С-Битрикс в Битрикс24</span>
+      </nav>
+      <span class="cases-tag">1c-bitrix · bitrix24 · crm</span>
+      <h1 class="cases-title">Интеграция заказов 1С-Битрикс в Битрикс24</h1>
+      <p class="cases-lead">Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени.</p>
+      <div class="cases-body">
+        <p>Приложение автоматически передаёт данные из интернет-магазина на 1С-Битрикс в Битрикс24: сделки, статусы, покупатели и компании. Синхронизация в два клика — без ручного ввода, потерь и дублей.</p>
+        <p>Все клиенты и сделки — в одном окне: менеджер видит актуальный статус заказа прямо в CRM, а заявки больше не теряются между системой и сайтом.</p>
+      </div>
+      <section class="cases-shots" aria-label="Скриншоты проекта">
+        <figure class="cases-shot">
+          <img src="/assets/work-bx24-sync-1.jpg" alt="Интеграция заказов 1С-Битрикс в Битрикс24 — Заказ на сайте" loading="lazy" decoding="async" />
+          <figcaption>Заказ на сайте</figcaption>
+        </figure>
+        <figure class="cases-shot">
+          <img src="/assets/work-bx24-sync-2.jpg" alt="Интеграция заказов 1С-Битрикс в Битрикс24 — Данные заказа" loading="lazy" decoding="async" />
+          <figcaption>Данные заказа</figcaption>
+        </figure>
+        <figure class="cases-shot">
+          <img src="/assets/work-bx24-sync-3.jpg" alt="Интеграция заказов 1С-Битрикс в Битрикс24 — Синхронизация сделок" loading="lazy" decoding="async" />
+          <figcaption>Синхронизация сделок</figcaption>
+        </figure>
+        <figure class="cases-shot">
+          <img src="/assets/work-bx24-sync-4.jpg" alt="Интеграция заказов 1С-Битрикс в Битрикс24 — Синхронизация товаров" loading="lazy" decoding="async" />
+          <figcaption>Синхронизация товаров</figcaption>
+        </figure>
+      </section>
+      <section class="cases-cta">
+        <div>
+          <h2>Нужно похожее решение?</h2>
+          <p>Оценим сроки и стоимость за 1 день. Направление: Разработка и внедрение CRM.</p>
+        </div>
+        <div class="cases-cta-actions">
+          <a class="cases-btn-primary" href="https://terminal.flowteam24.ru/">Сформировать проект</a>
+          <a class="cases-btn-ghost" href="https://crmdev.flowteam24.ru/">Разработка и внедрение CRM →</a>
+        </div>
+      </section>
+      <section aria-label="Другие кейсы">
+        <h2 class="cases-related-title">Другие кейсы FlowTeam</h2>
+        <div class="cases-grid">
+          <a class="cases-card" href="/cases/yandex-maps-reviews-widget/">
+            <span class="cases-tag">1c-bitrix · отзывы · виджет</span>
+            <h3>Отзывы с Яндекс.Карт на сайт</h3>
+            <p>Виджет с реальными отзывами с Яндекс.Карт — доверие клиентов и рост конверсии.</p>
+            <span class="cases-card-more">Смотреть кейс →</span>
+          </a>
+          <a class="cases-card" href="/cases/2gis-reviews-widget/">
+            <span class="cases-tag">1c-bitrix · отзывы · виджет</span>
+            <h3>Отзывы с 2ГИС на сайт</h3>
+            <p>Рейтинг и реальные отзывы с 2ГИС — виджет на сайте, который повышает доверие.</p>
+            <span class="cases-card-more">Смотреть кейс →</span>
+          </a>
+          <a class="cases-card" href="/cases/it-sales-crm/">
+            <span class="cases-tag">custom crm · kwork · задачи</span>
+            <h3>IT Sales CRM — продажи и задачи в одном окне</h3>
+            <p>Своя CRM для IT-продаж: заявки с бирж, воронка, задачи команды и переписка с клиентом.</p>
+            <span class="cases-card-more">Смотреть кейс →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" style="text-align:center;padding:32px 24px 48px;border-top:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.52);font-size:13px;">
+      © 2026 FlowTeam · <a href="/" style="color:inherit;">Главная</a> · <a href="/cases/" style="color:inherit;">Кейсы</a> · <a href="https://terminal.flowteam24.ru/" style="color:#f0e14a;">Сформировать проект</a>
+    </footer>
+    <script src="/js/chat-widget.js?v=5" defer></script>
+  </body>
+</html>

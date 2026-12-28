@@ -456,7 +456,7 @@ function renderCards() {
   });
 }
 
-fetch("works.json?v=2", { cache: "no-store" })
+fetch("works.json?v=3", { cache: "no-store" })
   .then((r) => {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
@@ -484,6 +484,15 @@ function openWork(index) {
     p.textContent = text;
     modalBody.appendChild(p);
   });
+  if (work.slug) {
+    const linkP = document.createElement("p");
+    const linkA = document.createElement("a");
+    linkA.href = `/cases/${encodeURIComponent(work.slug)}/`;
+    linkA.textContent = "Открыть полную страницу кейса →";
+    linkA.style.color = "#f0e14a";
+    linkP.appendChild(linkA);
+    modalBody.appendChild(linkP);
+  }
   modalShots.textContent = "";
   (work.shots || []).forEach((shot, i) => {
     const label =

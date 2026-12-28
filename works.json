@@ -1,6 +1,8 @@
 {
   "works": [
     {
+      "slug": "yandex-maps-reviews-widget",
+      "service": { "label": "Разработка сайтов и модулей", "url": "https://sites.flowteam24.ru/" },
       "title": "Отзывы с Яндекс.Карт на сайт",
       "tag": "1c-bitrix · отзывы · виджет",
       "summary": "Виджет с реальными отзывами с Яндекс.Карт — доверие клиентов и рост конверсии.",
@@ -16,6 +18,8 @@
       ]
     },
     {
+      "slug": "2gis-reviews-widget",
+      "service": { "label": "Разработка сайтов и модулей", "url": "https://sites.flowteam24.ru/" },
       "title": "Отзывы с 2ГИС на сайт",
       "tag": "1c-bitrix · отзывы · виджет",
       "summary": "Рейтинг и реальные отзывы с 2ГИС — виджет на сайте, который повышает доверие.",
@@ -31,6 +35,8 @@
       ]
     },
     {
+      "slug": "bitrix-to-bitrix24-orders-sync",
+      "service": { "label": "Разработка и внедрение CRM", "url": "https://crmdev.flowteam24.ru/" },
       "title": "Интеграция заказов 1С-Битрикс в Битрикс24",
       "tag": "1c-bitrix · bitrix24 · crm",
       "summary": "Синхронизация заказов интернет-магазина с CRM: сделки, статусы и клиенты в реальном времени.",
@@ -46,6 +52,8 @@
       ]
     },
     {
+      "slug": "it-sales-crm",
+      "service": { "label": "Разработка и внедрение CRM", "url": "https://crmdev.flowteam24.ru/" },
       "title": "IT Sales CRM — продажи и задачи в одном окне",
       "tag": "custom crm · kwork · задачи",
       "summary": "Своя CRM для IT-продаж: заявки с бирж, воронка, задачи команды и переписка с клиентом.",
@@ -61,6 +69,8 @@
       ]
     },
     {
+      "slug": "dobrolap-telegram-booking-bot",
+      "service": { "label": "Разработка ботов Telegram, WhatsApp и MAX", "url": "https://bots.flowteam24.ru/" },
       "title": "Telegram-бот бронирования зоогостиницы",
       "tag": "telegram · бот · kwork",
       "summary": "Полный цикл заявки в Telegram: анкета питомцев, подбор комнаты, цены и подтверждение владельцем.",
@@ -76,6 +86,8 @@
       ]
     },
     {
+      "slug": "shtraf-osporit-telegram-ocr",
+      "service": { "label": "Разработка ботов и веб-сервисов", "url": "https://bots.flowteam24.ru/" },
       "title": "Штраф.Оспорить — Telegram-сервис и веб-админка",
       "tag": "telegram · ocr · react · python",
       "summary": "Сервис обжалования штрафов ГИБДД: приём постановлений в Telegram, OCR-распознавание, юридический движок правил и админ-панель.",
