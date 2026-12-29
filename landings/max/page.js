@@ -73,6 +73,42 @@
       demo: "https://vkusny-mir-krasnoyarsk.vercel.app/",
       image: "assets/vkusny-mir.png",
     },
+    {
+      slug: "mastergo",
+      title: "CRM для мастера",
+      tag: "онлайн-запись · crm",
+      summary:
+        "Онлайн-запись по свободным слотам за 30 секунд, журнал записей, управление услугами и расписанием.",
+      details:
+        "Пошаговая запись клиента: выбор одной или нескольких услуг с длительностью и ценой, подбор свободного окна и подтверждение. Встроенный «Кабинет мастера» позволяет вести журнал записей, редактировать прайс, управлять графиком и блокировать занятые слоты.",
+      stack: "Web App для MAX, localStorage, адаптивный мобильный UI",
+      demo: "https://max-mastergo-demo.vercel.app/",
+      image: "assets/mastergo.png",
+    },
+    {
+      slug: "services-showcase",
+      title: "Витрина услуг",
+      tag: "каталог · квиз · заявки",
+      summary:
+        "Каталог услуг с расчётом суммы заявки, интерактивным квизом подбора и кабинетом заявок для менеджера.",
+      details:
+        "Клиент просматривает карточки услуг (аудит, лендинг, бот MAX + CRM), открывает детали, добавляет позиции в заявку с мгновенным подсчётом итоговой суммы или проходит квиз-подбор. В отдельном разделе «Заявки» менеджер видит поступившие обращения и состав каждой заявки.",
+      stack: "MAX Mini App, квиз-логика, корзина заявок, localStorage",
+      demo: "https://max-services-showcase.vercel.app/",
+      image: "assets/services-showcase.png",
+    },
+    {
+      slug: "atelier",
+      title: "Ателье",
+      tag: "одежда · пошив · сметы",
+      summary:
+        "Каталог авторской одежды с размерами, корзина, заявки на индивидуальный пошив, сметы, статусы и остатки.",
+      details:
+        "Витрина авторской одежды с фильтрами по категориям («Джинсы», «Футболки»), выбором размеров, корзиной и отзывами. В разделе «Пошив» клиент описывает индивидуальный проект, а в «Управлении» владелец ведёт сметы, статусы заказов и остатки изделий.",
+      stack: "MAX Mini App, каталог и корзина, кабинет управления, localStorage",
+      demo: "https://max-atelier-shop-demo.vercel.app/",
+      image: "assets/atelier.png",
+    },
   ];
 
   const bySlug = new Map(PROJECTS.map((p, i) => [p.slug, i]));
@@ -169,4 +205,29 @@
       render(currentIndex + 1);
     }
   });
+
+  /* Show-more pagination: always show first 6 cards */
+  const VISIBLE_COUNT = 6;
+  const gridCards = [...document.querySelectorAll(".portfolio-grid .project-card")];
+  const moreWrap = document.getElementById("portfolio-more-wrap");
+  const moreBtn = document.getElementById("portfolio-more-btn");
+
+  if (moreWrap && moreBtn) {
+    const hiddenCards = gridCards.slice(VISIBLE_COUNT);
+    gridCards.forEach((card, i) => {
+      card.classList.toggle("is-hidden-extra", i >= VISIBLE_COUNT);
+    });
+    if (hiddenCards.length === 0) {
+      moreWrap.hidden = true;
+    } else {
+      moreBtn.textContent = "Показать ещё";
+      moreBtn.addEventListener("click", () => {
+        hiddenCards.forEach((card) => card.classList.remove("is-hidden-extra"));
+        moreWrap.hidden = true;
+        if (typeof window.ym === "function") {
+          window.ym(116094063, "reachGoal", "max_portfolio_show_more");
+        }
+      });
+    }
+  }
 })();

@@ -760,8 +760,20 @@ function termPrompt(html) {
   el.id = "terminal-line";
   el.className = "terminal-line";
   el.innerHTML = html;
-  termBody.appendChild(el);
   const input = el.querySelector("input");
+  if (input && input.classList.contains("terminal-input")) {
+    const sendBtn = document.createElement("button");
+    sendBtn.type = "button";
+    sendBtn.className = "terminal-send-btn";
+    sendBtn.textContent = "Отправить";
+    sendBtn.addEventListener("click", () => {
+      if (typeof window.__ftHandleTermSubmit === "function") {
+        window.__ftHandleTermSubmit(input);
+      }
+    });
+    el.appendChild(sendBtn);
+  }
+  termBody.appendChild(el);
   if (input) input.focus();
   el.scrollIntoView({ block: "nearest" });
 }
@@ -974,10 +986,8 @@ if (termBody && termOptions) {
     });
   });
 
-  termBody.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" || !e.target.classList.contains("terminal-input")) return;
-    e.preventDefault();
-    const value = e.target.value.trim();
+  const handleTermSubmit = (inputEl) => {
+    const value = (inputEl?.value || "").trim();
     if (!value || termSubmitting) return;
     if (!termBranchDone) return;
 
@@ -1055,6 +1065,13 @@ if (termBody && termOptions) {
         });
       }
     }
+  };
+  window.__ftHandleTermSubmit = handleTermSubmit;
+
+  termBody.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" || !e.target.classList.contains("terminal-input")) return;
+    e.preventDefault();
+    handleTermSubmit(e.target);
   });
 }
 

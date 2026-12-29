@@ -93,6 +93,20 @@
   gap: 1.25rem;
 }
 
+.project-card.is-hidden-extra {
+  display: none;
+}
+
+.portfolio-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.portfolio-more-btn {
+  min-width: 220px;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;

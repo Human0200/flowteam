@@ -67,6 +67,38 @@
 
 .term-full .terminal-line {
   width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.term-full .terminal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.terminal-send-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid #f0e14a;
+  background: #f0e14a;
+  color: #0a0a0a;
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.42rem 0.9rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.terminal-send-btn:hover {
+  background: #fff176;
+  transform: translateY(-1px);
+}
+
+.terminal-send-btn:active {
+  transform: translateY(0);
 }
 
 .term-full .terminal-options {
