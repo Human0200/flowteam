@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.flowteam24.ru/telegram-tinyasr-dec-2026/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>FlowTeam Новости</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-29T12:00:00+03:00</news:publication_date>
+      <news:title>Telegram выпустил открытую ИИ-модель речи TinyASR (34 МБ)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.flowteam24.ru/skolko-stoit-telegram-bot-2026/</loc>
     <news:news>
       <news:publication>
@@ -54,50 +65,6 @@
       </news:publication>
       <news:publication_date>2026-12-27T12:00:00+03:00</news:publication_date>
       <news:title>Google тестирует рекламу в ИИ-поиске: Gemini будет аргументировать выбор товара</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.flowteam24.ru/yandex-ai-choice-dec-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00+03:00</news:publication_date>
-      <news:title>«Яндекс» выступил за свободный выбор ИИ-моделей для бизнеса</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.flowteam24.ru/ai-zero-vat-2027/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00+03:00</news:publication_date>
-      <news:title>В России могут обнулить НДС на удалённый доступ к ИИ-платформам в 2027 году</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.flowteam24.ru/max-ai-tools-dec-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00+03:00</news:publication_date>
-      <news:title>В мессенджер MAX встроят инструменты искусственного интеллекта</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.flowteam24.ru/agentic-ai-dec-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-26T12:00:00+03:00</news:publication_date>
-      <news:title>Бизнес массово переходит от простых чат-ботов к автономным ИИ-агентам</news:title>
     </news:news>
   </url>
 </urlset>

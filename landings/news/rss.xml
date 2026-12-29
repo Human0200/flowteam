@@ -7,6 +7,13 @@
     <description>Ежедневные новости IT, ИИ, ботов, мини-приложений MAX, CRM и автоматизации.</description>
     <language>ru</language>
     <item>
+      <title>Telegram выпустил открытую ИИ-модель речи TinyASR (34 МБ)</title>
+      <link>https://news.flowteam24.ru/telegram-tinyasr-dec-2026/</link>
+      <guid isPermaLink="true">https://news.flowteam24.ru/telegram-tinyasr-dec-2026/</guid>
+      <pubDate>Tue, 29 Dec 2026 12:00:00 +0300</pubDate>
+      <description>Telegram открыл код модели TinyASR весом 34 МБ: она распознаёт речь на 75 языках локально и в браузере через WebAssembly без видеокарты и облака.</description>
+    </item>
+    <item>
       <title>Сколько стоит разработка Telegram-бота в 2026 году: разбор цен и сроков</title>
       <link>https://news.flowteam24.ru/skolko-stoit-telegram-bot-2026/</link>
       <guid isPermaLink="true">https://news.flowteam24.ru/skolko-stoit-telegram-bot-2026/</guid>
