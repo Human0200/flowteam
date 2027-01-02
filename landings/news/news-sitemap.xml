@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://news.flowteam24.ru/telegram-desktop-secret-chats-jan-2027/</loc>
+    <news:news>
+      <news:publication>
+        <news:name>FlowTeam Новости</news:name>
+        <news:language>ru</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T12:00:00+03:00</news:publication_date>
+      <news:title>В Telegram Desktop появились секретные чаты со сквозным шифрованием</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://news.flowteam24.ru/ai-agents-negotiation-jan-2027/</loc>
     <news:news>
       <news:publication>
@@ -21,17 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-31T12:00:00+03:00</news:publication_date>
       <news:title>«Яндекс» прекратил рекламу в Telegram и YouTube в РФ</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://news.flowteam24.ru/nodul-ai-cost-drop-dec-2026/</loc>
-    <news:news>
-      <news:publication>
-        <news:name>FlowTeam Новости</news:name>
-        <news:language>ru</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T12:00:00+03:00</news:publication_date>
-      <news:title>ИИ-модели для бизнеса подешевели до 25 раз за 15 месяцев</news:title>
     </news:news>
   </url>
 </urlset>
